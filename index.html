@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Lockhart Smokehouse — Authentic Texas BBQ in Abu Dhabi</title>
+<meta name="description" content="From Texas to Abu Dhabi — authentic low n slow smoked brisket, ribs, and sausages. Lockhart Smokehouse, Khalifa City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c8102e;
+  --red-dark: #8b0000;
+  --red-glow: rgba(200, 16, 46, 0.25);
+  --gold: #d4a853;
+  --gold-light: rgba(212, 168, 83, 0.15);
+  --cream: #f5e6d0;
+  --bg: #0d0706;
+  --bg-card: #1a0f0c;
+  --bg-section: #110a08;
+  --bg-alt: #1c1210;
+  --text: #f0e8e0;
+  --text-2: #c4b8aa;
+  --text-3: #8a7e72;
+  --border: rgba(212, 168, 83, 0.12);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.6);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-h: 70px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* =================== NAV =================== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+}
+.nav.scrolled {
+  background: rgba(13,7,6,0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-2); transition: color .3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--red); transition: width .3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-cta {
+  background: var(--red); color: #fff; padding: 10px 22px; border-radius: 4px;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  transition: background .3s, transform .2s;
+}
+.nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; width: 28px; padding: 4px 0;
+}
+.hamburger span {
+  display: block; height: 2px; background: var(--text); border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+.mobile-menu {
+  position: fixed; inset: 0; background: rgba(13,7,6,0.97); z-index: 999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: auto; }
+.mobile-menu a {
+  font-family: var(--font-display); font-size: 2rem; letter-spacing: 3px;
+  color: var(--text-2); transition: color .3s;
+}
+.mobile-menu a:hover { color: var(--red); }
+.mobile-close {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 2rem; color: var(--text); cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* =================== HERO =================== */
+.hero {
+  position: relative; height: 100svh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenBurns 20s ease infinite alternate;
+}
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(13,7,6,0.5) 0%, rgba(13,7,6,0.3) 40%, rgba(13,7,6,0.85) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center; padding: 0 20px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.3);
+  padding: 8px 20px; border-radius: 30px; margin-bottom: 24px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--red); animation: fadeUp .8s ease both;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 0.95; letter-spacing: 4px;
+  color: var(--text);
+  animation: fadeUp .8s ease .2s both;
+}
+.hero-title .red { color: var(--red); }
+.hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--text-2); font-style: italic;
+  margin-top: 16px;
+  animation: fadeUp .8s ease .4s both;
+}
+.hero-tagline {
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--gold); font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-top: 12px;
+  animation: fadeUp .8s ease .5s both;
+}
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; margin-top: 36px;
+  flex-wrap: wrap;
+  animation: fadeUp .8s ease .6s both;
+}
+.btn-primary {
+  background: var(--red); color: #fff; padding: 14px 32px; border-radius: 4px;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+  transition: background .3s, transform .2s, box-shadow .3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 6px 20px var(--red-glow); }
+.btn-outline {
+  border: 1px solid var(--gold); color: var(--gold); padding: 14px 32px; border-radius: 4px;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+  transition: background .3s, color .3s, transform .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { background: var(--gold); color: var(--bg); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2;
+  animation: bounce 2s infinite;
+}
+.hero-scroll svg { width: 24px; height: 24px; stroke: var(--text-3); }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =================== STATS =================== */
+.stats {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 40px 0;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;
+}
+.stat-item { padding: 10px; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--red); letter-spacing: 2px;
+}
+.stat-label {
+  font-size: 0.8rem; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 2px; margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+/* =================== SECTIONS COMMON =================== */
+.section { padding: 100px 0; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 12px;
+}
+.section-label::before, .section-label::after {
+  content: ''; width: 30px; height: 1px; background: var(--red);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  letter-spacing: 3px; line-height: 1.1; margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 1rem; color: var(--text-2); max-width: 600px; line-height: 1.7;
+}
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* reveal animation */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* =================== ABOUT =================== */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  margin-top: 48px;
+}
+.about-images {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.about-img {
+  border-radius: 8px; overflow: hidden; position: relative;
+  background: var(--bg-alt);
+}
+.about-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.about-img:hover img { transform: scale(1.05); }
+.about-img:first-child { grid-row: span 2; aspect-ratio: 3/4; }
+.about-img:nth-child(2) { aspect-ratio: 1; }
+.about-img:nth-child(3) { aspect-ratio: 1; }
+.about-text h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  color: var(--gold); font-style: italic; margin-bottom: 20px;
+}
+.about-text p {
+  color: var(--text-2); line-height: 1.8; margin-bottom: 16px;
+}
+.about-tags {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;
+}
+.about-tag {
+  padding: 6px 16px; border: 1px solid var(--border); border-radius: 30px;
+  font-size: 0.78rem; color: var(--text-3); letter-spacing: 1px; text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* =================== MENU BOOKLET =================== */
+.menu-section { background: var(--bg-section); }
+.menu-booklet-wrapper {
+  max-width: 560px; margin: 48px auto 0;
+  perspective: 1200px;
+}
+.menu-booklet {
+  position: relative; height: 680px;
+  background: #1a110e;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 8px rgba(0,0,0,.06),
+              0 8px 16px rgba(0,0,0,.08), 0 16px 32px rgba(0,0,0,.1),
+              0 32px 64px rgba(0,0,0,.12);
+  overflow: hidden;
+}
+.menu-booklet::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--red), var(--gold), var(--red));
+  z-index: 5;
+}
+.menu-page {
+  position: absolute; inset: 0;
+  padding: 36px 28px;
+  overflow-y: auto;
+  opacity: 0; transform: scale(.97);
+  transition: opacity .45s ease, transform .45s ease;
+  pointer-events: none;
+  background: linear-gradient(135deg, #1c1310 0%, #18100d 100%);
+}
+.menu-page.on { opacity: 1; transform: scale(1); pointer-events: auto; }
+.menu-page::after {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 40px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.08), transparent);
+  pointer-events: none;
+}
+.menu-page::-webkit-scrollbar { width: 4px; }
+.menu-page::-webkit-scrollbar-track { background: transparent; }
+.menu-page::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
+
+.menu-cat {
+  font-family: var(--font-display);
+  font-size: 1.5rem; letter-spacing: 3px; color: var(--red);
+  padding-bottom: 10px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.menu-cat-sub {
+  font-size: 0.7rem; color: var(--text-3); letter-spacing: 1px;
+  margin-top: -12px; margin-bottom: 16px;
+}
+.menu-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.menu-row:last-child { border-bottom: none; }
+.menu-name {
+  font-weight: 600; font-size: 0.92rem; color: var(--text);
+}
+.menu-desc {
+  font-size: 0.75rem; color: var(--text-3); margin-top: 2px; font-style: italic;
+}
+.menu-price {
+  font-family: var(--font-display); font-size: 1.05rem;
+  color: var(--gold); white-space: nowrap; margin-left: 16px; letter-spacing: 1px;
+}
+
+.menu-nav {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-top: 20px;
+}
+.menu-nav-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .3s, color .3s, background .3s;
+}
+.menu-nav-btn:hover { border-color: var(--red); color: var(--red); }
+.menu-nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+.menu-nav-btn svg { width: 18px; height: 18px; }
+.menu-dots { display: flex; gap: 8px; }
+.menu-dot {
+  width: 8px; height: 8px; border-radius: 10px;
+  background: var(--text-3); transition: width .3s, background .3s;
+}
+.menu-dot.active { width: 24px; background: var(--red); }
+
+/* =================== FAVOURITES =================== */
+.favourites-scroll {
+  display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 48px 0 20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.favourites-scroll::-webkit-scrollbar { display: none; }
+.fav-card {
+  flex: 0 0 300px; scroll-snap-align: start;
+  background: var(--bg-card);
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform .3s, box-shadow .3s;
+}
+.fav-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.fav-card-img {
+  aspect-ratio: 4/3; overflow: hidden; background: var(--bg-alt);
+}
+.fav-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.fav-card:hover .fav-card-img img { transform: scale(1.08); }
+.fav-card-body { padding: 20px; }
+.fav-card-body h4 {
+  font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 6px;
+}
+.fav-card-body p {
+  font-size: 0.82rem; color: var(--text-3); line-height: 1.5; margin-bottom: 12px;
+}
+.fav-card-price {
+  font-family: var(--font-display); font-size: 1.2rem;
+  color: var(--gold); letter-spacing: 1px;
+}
+
+/* =================== GALLERY =================== */
+.gallery-section { background: var(--bg-section); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-top: 48px;
+}
+.gallery-item {
+  border-radius: 8px; overflow: hidden; cursor: pointer;
+  background: var(--bg-alt); position: relative;
+  aspect-ratio: 1;
+}
+.gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s;
+}
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0,0,0,0); transition: background .3s;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item:hover::after { background: rgba(200,16,46,0.1); }
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.wide { grid-column: span 2; }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 8px;
+}
+.lightbox-close {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 2.5rem; color: #fff; cursor: pointer; z-index: 10;
+  transition: color .3s;
+}
+.lightbox-close:hover { color: var(--red); }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; cursor: pointer;
+  transition: background .3s;
+}
+.lightbox-nav:hover { background: var(--red); }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+/* =================== TESTIMONIALS =================== */
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+}
+.test-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 32px; transition: transform .3s, box-shadow .3s;
+}
+.test-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.test-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+.test-star { color: var(--gold); font-size: 1rem; }
+.test-text { font-size: 0.92rem; color: var(--text-2); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.test-author { font-weight: 600; font-size: 0.88rem; }
+.test-role { font-size: 0.78rem; color: var(--text-3); margin-top: 2px; }
+@media (max-width: 768px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+
+/* =================== LOCATION =================== */
+.location-section { background: var(--bg-section); }
+.location-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px;
+  align-items: start;
+}
+.location-info { display: flex; flex-direction: column; gap: 24px; }
+.loc-item {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.loc-icon {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(200,16,46,0.1); border: 1px solid rgba(200,16,46,0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.loc-icon svg { width: 20px; height: 20px; stroke: var(--red); fill: none; stroke-width: 2; }
+.loc-label { font-size: 0.75rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
+.loc-value { font-size: 0.95rem; color: var(--text); margin-top: 4px; line-height: 1.5; }
+.loc-value a { color: var(--gold); transition: color .3s; }
+.loc-value a:hover { color: var(--red); }
+.location-map {
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+  aspect-ratio: 4/3;
+}
+.location-map iframe { width: 100%; height: 100%; border: 0; filter: saturate(0.7) brightness(0.8); }
+.loc-btns { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .location-grid { grid-template-columns: 1fr; }
+}
+
+/* =================== CTA BANNER =================== */
+.cta-banner {
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 50%, #a00020 100%);
+  padding: 80px 0; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-banner h2 {
+  font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 3px; position: relative;
+}
+.cta-banner p {
+  font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-top: 12px;
+  position: relative;
+}
+.cta-banner .btn-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff; color: var(--red); padding: 16px 36px; border-radius: 4px;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 32px; position: relative;
+  transition: transform .2s, box-shadow .3s;
+}
+.cta-banner .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+/* =================== FOOTER =================== */
+.footer {
+  background: var(--bg-alt); border-top: 1px solid var(--border);
+  padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+}
+.footer-brand h3 {
+  font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 2px;
+}
+.footer-brand h3 span { color: var(--red); }
+.footer-brand p { color: var(--text-3); font-size: 0.88rem; margin-top: 12px; line-height: 1.7; }
+.footer h4 {
+  font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 2px;
+  color: var(--text); margin-bottom: 16px;
+}
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 10px; }
+.footer ul a { font-size: 0.88rem; color: var(--text-3); transition: color .3s; }
+.footer ul a:hover { color: var(--red); }
+.footer-social { display: flex; gap: 12px; margin-top: 20px; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  transition: border-color .3s, background .3s;
+}
+.footer-social a:hover { border-color: var(--red); background: rgba(200,16,46,0.1); }
+.footer-social svg { width: 18px; height: 18px; fill: var(--text-2); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 40px; padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; color: var(--text-3);
+}
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo"><span>LOCKHART</span> SMOKEHOUSE</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#favourites">Favourites</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <a href="https://www.talabat.com/uae/restaurant/785779/lockhart-smokehouse?aid=1479" target="_blank" class="nav-cta">Order on Talabat</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-close" id="mobileClose">&times;</div>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#favourites" onclick="closeMobile()">Favourites</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#location" onclick="closeMobile()">Location</a>
+  <a href="https://www.talabat.com/uae/restaurant/785779/lockhart-smokehouse?aid=1479" target="_blank" class="btn-primary" onclick="closeMobile()">Order on Talabat</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-slide active">
+    <img src="images/smoker-duo.jpg" alt="Lockhart Smokehouse pitmaster with smoky meats">
+  </div>
+  <div class="hero-slide">
+    <img src="images/brisket-smoke.jpg" alt="Fresh smoked brisket">
+  </div>
+  <div class="hero-slide">
+    <img src="images/pitmaster-ribs.jpg" alt="Pitmaster presenting smoked ribs">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Authentic Texas BBQ</div>
+    <h1 class="hero-title">LOCKHART<br><span class="red">SMOKEHOUSE</span></h1>
+    <p class="hero-sub">From Texas to Abu Dhabi — The Smoke Arrives</p>
+    <p class="hero-tagline">Low n Slow Smoked Varieties</p>
+    <div class="hero-btns">
+      <a href="https://www.talabat.com/uae/restaurant/785779/lockhart-smokehouse?aid=1479" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+        Order on Talabat
+      </a>
+      <a href="#menu" class="btn-outline">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">4.7 ★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Menu Items</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">14 HRS</div>
+        <div class="stat-label">Slow Smoked</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">TEXAS</div>
+        <div class="stat-label">Born & Raised</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <div class="about-img">
+          <img src="images/pitmaster-branded.jpg" alt="Lockhart pitmaster" loading="lazy">
+        </div>
+        <div class="about-img">
+          <img src="images/welcome-star.jpg" alt="Welcome star" loading="lazy">
+        </div>
+        <div class="about-img">
+          <img src="images/tex-ellas-poster.jpg" alt="Texas decor" loading="lazy">
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">BORN IN TEXAS.<br>SMOKED IN ABU DHABI.</h2>
+        <h3>"Where Every Cut Tells a Story"</h3>
+        <p>Lockhart Smokehouse brings the heart and soul of authentic Texas barbecue to Abu Dhabi's Khalifa City. Our pitmasters honor the time-tested traditions of Central Texas — low temperatures, slow cooking, and premium cuts that speak for themselves.</p>
+        <p>From our signature Wagyu Brisket 6/7 to our hand-linked Texas sausages, every item on our menu is smoked with patience and served with pride. No shortcuts. No compromises. Just real smoke, real flavor, and the real Texas experience.</p>
+        <div class="about-tags">
+          <span class="about-tag">Wagyu Brisket</span>
+          <span class="about-tag">Angus Short Ribs</span>
+          <span class="about-tag">Texas Sausage</span>
+          <span class="about-tag">14-Hour Smoke</span>
+          <span class="about-tag">House BBQ Sauce</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+  <div class="container text-center">
+    <div class="section-label" style="justify-content:center;">Our Menu</div>
+    <h2 class="section-title">THE SMOKEHOUSE MENU</h2>
+    <p class="section-desc mx-auto">Premium cuts, smoked low and slow over select hardwoods. All prices in AED.</p>
+  </div>
+  <div class="menu-booklet-wrapper">
+    <div class="menu-booklet" id="menuBooklet">
+      <!-- Page 1: By Weight -->
+      <div class="menu-page on" data-page="0">
+        <div class="menu-cat">BY WEIGHT</div>
+        <div class="menu-cat-sub">250 gm / 500 gm / 1000 gm</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Brisket Wagyu 6/7 Texas</div></div>
+          <div class="menu-price">115 / 199 / 395</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Sausage Spicy / Cheese</div></div>
+          <div class="menu-price">80 / 155 / 300</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Texas Sausage</div><div class="menu-desc">No Cheese — Not Spicy</div></div>
+          <div class="menu-price">70 / 135 / 270</div>
+        </div>
+
+        <div class="menu-cat" style="margin-top:28px;">BY BONE</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Short Ribs — Angus</div><div class="menu-desc">By Bone</div></div>
+          <div class="menu-price">189</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lamb Shoulder Full</div><div class="menu-desc">Australian</div></div>
+          <div class="menu-price">350</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Smoked Chicken</div></div>
+          <div class="menu-price">39 / 69</div>
+        </div>
+
+        <div class="menu-cat" style="margin-top:28px;">PLATTERS</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Texas Platter for One</div><div class="menu-desc">200gm Brisket, 100gm Sausage, BBQ sauce, coleslaw & toast</div></div>
+          <div class="menu-price">135.99</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Texas Platter for Two</div><div class="menu-desc">300gm Brisket, 200gm Sausage, BBQ sauce, coleslaw & toast</div></div>
+          <div class="menu-price">199.99</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Texas Family Platter</div><div class="menu-desc">450gm Brisket, 400gm Sausage + Rib Bone, sides — serves 4-5</div></div>
+          <div class="menu-price">449.99</div>
+        </div>
+      </div>
+
+      <!-- Page 2: Sandwiches -->
+      <div class="menu-page" data-page="1">
+        <div class="menu-cat">SANDWICHES</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Brisket Wagyu 6/7</div><div class="menu-desc">Chopped or Sliced — Add Cheese +5</div></div>
+          <div class="menu-price">65 / 75</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Ribs Angus</div></div>
+          <div class="menu-price">99</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lockhart Sausage</div></div>
+          <div class="menu-price">55</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lockhart Cheese Burger</div></div>
+          <div class="menu-price">47</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lockhart Smashed Cheese Burger</div></div>
+          <div class="menu-price">52</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Quesadilla</div><div class="menu-desc">Small or Large</div></div>
+          <div class="menu-price">30 / 55</div>
+        </div>
+
+        <div class="menu-cat" style="margin-top:28px;">DIPS & SAUCES</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Extra BBQ Signature — 2 oz</div></div>
+          <div class="menu-price">5</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Extra Ranch — 2 oz</div></div>
+          <div class="menu-price">5</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Extra House White Sauce — 2 oz</div></div>
+          <div class="menu-price">5</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">BBQ Signature Bottle</div><div class="menu-desc">250 ml</div></div>
+          <div class="menu-price">25</div>
+        </div>
+      </div>
+
+      <!-- Page 3: Sides & Drinks -->
+      <div class="menu-page" data-page="2">
+        <div class="menu-cat">SIDES & DESSERT</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Coleslaw 4oz / 8oz / Salad</div></div>
+          <div class="menu-price">8 / 15</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">French Fries / Onion Rings</div></div>
+          <div class="menu-price">19</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Loaded Fries</div><div class="menu-desc">Brisket & Cheese</div></div>
+          <div class="menu-price">47</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Cheese Sticks</div></div>
+          <div class="menu-price">29</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Mac & Cheese</div></div>
+          <div class="menu-price">22</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Mac & Cheese Loaded</div><div class="menu-desc">With Brisket</div></div>
+          <div class="menu-price">49</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Jalapeño Poppers</div></div>
+          <div class="menu-price">35</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Hummus Original / Jalapeño</div></div>
+          <div class="menu-price">15</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Mixed Sides Platter</div><div class="menu-desc">Onion Rings, Jalapeño Poppers, Cheese Sticks</div></div>
+          <div class="menu-price">45</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Banana Pudding</div></div>
+          <div class="menu-price">25</div>
+        </div>
+
+        <div class="menu-cat" style="margin-top:28px;">DRINKS</div>
+        <div class="menu-row">
+          <div><div class="menu-name">Lemonade</div></div>
+          <div class="menu-price">19</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Hibiscus Tea</div></div>
+          <div class="menu-price">19</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Soda Drinks</div></div>
+          <div class="menu-price">13</div>
+        </div>
+        <div class="menu-row">
+          <div><div class="menu-name">Water</div></div>
+          <div class="menu-price">7</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-nav">
+      <button class="menu-nav-btn" id="menuPrev" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="menu-dots" id="menuDots">
+        <div class="menu-dot active"></div>
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+      </div>
+      <button class="menu-nav-btn" id="menuNext">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FAVOURITES -->
+<section class="section" id="favourites">
+  <div class="container">
+    <div class="section-label">Pitmaster's Picks</div>
+    <h2 class="section-title">CHEF'S FAVOURITES</h2>
+    <p class="section-desc">The cuts that made us famous — each one smoked to perfection.</p>
+    <div class="favourites-scroll">
+      <div class="fav-card reveal">
+        <div class="fav-card-img">
+          <img src="images/short-rib-board.jpg" alt="Angus Short Ribs" loading="lazy">
+        </div>
+        <div class="fav-card-body">
+          <h4>Angus Short Ribs</h4>
+          <p>Bone-in, slow smoked until the meat falls off. Served with pickles, onions & our signature BBQ sauce.</p>
+          <div class="fav-card-price">189 AED</div>
+        </div>
+      </div>
+      <div class="fav-card reveal">
+        <div class="fav-card-img">
+          <img src="images/sausage-sandwich.jpg" alt="Lockhart Sausage" loading="lazy">
+        </div>
+        <div class="fav-card-body">
+          <h4>Texas Sausage Sandwich</h4>
+          <p>Hand-linked sausage on a toasted bun with mustard, pickled jalapeños & diced onions.</p>
+          <div class="fav-card-price">55 AED</div>
+        </div>
+      </div>
+      <div class="fav-card reveal">
+        <div class="fav-card-img">
+          <img src="images/brisket-burger.jpg" alt="Brisket Burger" loading="lazy">
+        </div>
+        <div class="fav-card-body">
+          <h4>Brisket Wagyu Sandwich</h4>
+          <p>Slow-smoked Wagyu 6/7 brisket piled high on a brioche bun with coleslaw & BBQ drizzle.</p>
+          <div class="fav-card-price">65 AED</div>
+        </div>
+      </div>
+      <div class="fav-card reveal">
+        <div class="fav-card-img">
+          <img src="images/brisket-rice.jpg" alt="Brisket and Sausage on Rice" loading="lazy">
+        </div>
+        <div class="fav-card-body">
+          <h4>Texas Platter for Two</h4>
+          <p>300gm Wagyu brisket & 200gm sausage with barberry rice — a Texan-meets-Middle Eastern feast.</p>
+          <div class="fav-card-price">199.99 AED</div>
+        </div>
+      </div>
+      <div class="fav-card reveal">
+        <div class="fav-card-img">
+          <img src="images/smoked-chicken.jpg" alt="Smoked Chicken" loading="lazy">
+        </div>
+        <div class="fav-card-body">
+          <h4>Smoked Chicken</h4>
+          <p>Whole chicken smoked until golden, served on fragrant rice with barberries. A crowd favourite.</p>
+          <div class="fav-card-price">69 AED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="container text-center">
+    <div class="section-label" style="justify-content:center;">The Smoke Gallery</div>
+    <h2 class="section-title">STRAIGHT FROM THE PIT</h2>
+    <p class="section-desc mx-auto">Real smoke. Real fire. Real flavour.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item wide reveal" onclick="openLightbox(0)">
+        <img src="images/smoker-duo.jpg" alt="Smoker duo" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(1)">
+        <img src="images/ribs-topdown.jpg" alt="Ribs top view" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(2)">
+        <img src="images/single-rib-board.jpg" alt="Short rib board" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(3)">
+        <img src="images/platter-sauce.jpg" alt="BBQ platter with sauce" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(4)">
+        <img src="images/meat-closeup.jpg" alt="Smoked meat closeup" loading="lazy">
+      </div>
+      <div class="gallery-item wide reveal" onclick="openLightbox(5)">
+        <img src="images/full-platter.jpg" alt="Full platter brisket and sausage" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(6)">
+        <img src="images/pitmaster-ribs.jpg" alt="Pitmaster with ribs" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(7)">
+        <img src="images/brisket-smoke.jpg" alt="Brisket smoke" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(8)">
+        <img src="images/sausage-sandwich.jpg" alt="Sausage sandwich" loading="lazy">
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox(9)">
+        <img src="images/brisket-burger.jpg" alt="Brisket burger fries" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" onclick="closeLightbox()">&times;</div>
+  <div class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">&#8249;</div>
+  <img id="lightboxImg" src="" alt="Gallery image">
+  <div class="lightbox-nav lightbox-next" onclick="navLightbox(1)">&#8250;</div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container text-center">
+    <div class="section-label" style="justify-content:center;">Reviews</div>
+    <h2 class="section-title">WHAT PEOPLE SAY</h2>
+    <p class="section-desc mx-auto">Don't just take our word for it — hear from our guests.</p>
+    <div class="testimonials-grid" style="margin-top:48px;">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Best brisket I've had outside of Texas. The smoke ring is perfect and the bark is exactly what you want. This place is the real deal."</p>
+        <div class="test-author">Mohammed A.</div>
+        <div class="test-role">Google Review</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"The Texas family platter is insane value. Fed five of us and we still had leftovers. The sausage is smoky, juicy, and perfectly seasoned."</p>
+        <div class="test-author">Sarah K.</div>
+        <div class="test-role">Google Review</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Finally, authentic American BBQ in Abu Dhabi. The Wagyu brisket sandwich is my go-to now. The house BBQ sauce is addictive — I bought a bottle to take home."</p>
+        <div class="test-author">James R.</div>
+        <div class="test-role">Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location-section" id="location">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label" style="justify-content:center;">Find Us</div>
+      <h2 class="section-title">VISIT THE SMOKEHOUSE</h2>
+    </div>
+    <div class="location-grid">
+      <div class="location-info reveal">
+        <div class="loc-item">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="loc-label">Address</div>
+            <div class="loc-value">Khalifa City (A), Abu Dhabi, UAE</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="loc-label">Opening Hours</div>
+            <div class="loc-value">
+              Thu – Sun: 2 PM – 11 PM<br>
+              Friday: 3 PM – 11 PM<br>
+              Mon – Wed: Closed
+            </div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="loc-label">Phone</div>
+            <div class="loc-value"><a href="tel:0588005788">058 800 5788</a></div>
+          </div>
+        </div>
+        <div class="loc-btns">
+          <a href="https://www.talabat.com/uae/restaurant/785779/lockhart-smokehouse?aid=1479" target="_blank" class="btn-primary">Order on Talabat</a>
+          <a href="https://maps.google.com/?q=Lockhart+Smokehouse+Khalifa+City+Abu+Dhabi" target="_blank" class="btn-outline">Get Directions</a>
+        </div>
+      </div>
+      <div class="location-map reveal">
+        <iframe src="https://maps.google.com/maps?q=Lockhart+Smokehouse+Khalifa+City+Abu+Dhabi&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2 class="reveal">HUNGRY FOR REAL BBQ?</h2>
+    <p class="reveal">Order now on Talabat — or call us for dine-in.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px;position:relative;" class="reveal">
+    <a href="https://www.talabat.com/uae/restaurant/785779/lockhart-smokehouse?aid=1479" target="_blank" class="btn-cta">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+      Order on Talabat
+    </a>
+    <a href="tel:0588005788" class="btn-cta" style="background:transparent;border:2px solid #fff;color:#fff;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      058 800 5788
+    </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><span>LOCKHART</span> SMOKEHOUSE</h3>
+        <p>Authentic Texas BBQ in the heart of Abu Dhabi. Low and slow smoked meats, crafted with passion and served with pride since day one.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/lockhart.smokehouse/" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#favourites">Favourites</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>HOURS</h4>
+        <ul>
+          <li><a>Thu–Sun: 2–11 PM</a></li>
+          <li><a>Friday: 3–11 PM</a></li>
+          <li><a>Mon–Wed: Closed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="tel:0588005788">058 800 5788</a></li>
+          <li><a href="https://maps.google.com/?q=Lockhart+Smokehouse+Khalifa+City+Abu+Dhabi" target="_blank">Khalifa City (A)</a></li>
+          <li><a href="https://www.instagram.com/lockhart.smokehouse/" target="_blank">@lockhart.smokehouse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Lockhart Smokehouse. All rights reserved.</span>
+      <span>Authentic Texas BBQ — Abu Dhabi</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// MOBILE MENU
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// HERO SLIDESHOW
+const slides = document.querySelectorAll('.hero-slide');
+let currentSlide = 0;
+setInterval(() => {
+  slides[currentSlide].classList.remove('active');
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add('active');
+}, 5000);
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// MENU BOOKLET
+const pages = document.querySelectorAll('.menu-page');
+const dots = document.querySelectorAll('.menu-dot');
+const prevBtn = document.getElementById('menuPrev');
+const nextBtn = document.getElementById('menuNext');
+let currentPage = 0;
+const totalPages = pages.length;
+
+function goToPage(i) {
+  if (i === currentPage || i < 0 || i >= totalPages) return;
+  pages[currentPage].classList.remove('on');
+  currentPage = i;
+  pages[currentPage].classList.add('on');
+  pages[currentPage].scrollTop = 0;
+  dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === totalPages - 1;
+}
+prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+// Swipe support
+let touchStartX = 0, touchStartY = 0;
+const booklet = document.getElementById('menuBooklet');
+booklet.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+booklet.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    dx < 0 ? goToPage(currentPage + 1) : goToPage(currentPage - 1);
+  }
+}, { passive: true });
+
+// GALLERY LIGHTBOX
+const galleryImages = [
+  'images/smoker-duo.jpg',
+  'images/ribs-topdown.jpg',
+  'images/single-rib-board.jpg',
+  'images/platter-sauce.jpg',
+  'images/meat-closeup.jpg',
+  'images/full-platter.jpg',
+  'images/pitmaster-ribs.jpg',
+  'images/brisket-smoke.jpg',
+  'images/sausage-sandwich.jpg',
+  'images/brisket-burger.jpg'
+];
+let lbIndex = 0;
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+
+function openLightbox(i) {
+  lbIndex = i;
+  lbImg.src = galleryImages[i];
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function navLightbox(dir) {
+  lbIndex = (lbIndex + dir + galleryImages.length) % galleryImages.length;
+  lbImg.src = galleryImages[lbIndex];
+}
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+// ACTIVE NAV HIGHLIGHTING
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
